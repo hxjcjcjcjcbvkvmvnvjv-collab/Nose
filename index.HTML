@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MÉTODO 𝟓:𝟑𝟓</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:monospace;
+  -webkit-tap-highlight-color:transparent;
+  outline:none;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  background:black;
+  overflow:hidden;
+  color:#ffd6d6;
+}
+
+/* FONDO */
+.matrix{position:fixed;inset:0;z-index:0;}
+.matrix span{
+  position:absolute;
+  top:-10%;
+  color:rgba(255,0,0,.8);
+  font-size:18px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(120vh)}
+}
+
+/* PANEL */
+.panel{
+  position:relative;
+  z-index:2;
+  width:360px;
+  max-width:92%;
+  margin:auto;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(10,0,0,.95);
+  border-radius:22px;
+  padding:22px;
+  border:1px solid rgba(255,0,0,.9);
+  box-shadow:0 0 35px red;
+}
+
+.title{
+  text-align:center;
+  font-size:18px;
+  font-weight:bold;
+  margin-bottom:14px;
+  color:#ffb3b3;
+}
+
+/* SWITCH */
+.option{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(0,0,0,.75);
+  border:1px solid rgba(255,0,0,.8);
+  border-radius:14px;
+  padding:12px;
+  margin-bottom:10px;
+}
+
+.switch{
+  width:46px;
+  height:24px;
+  background:#300;
+  border-radius:24px;
+  position:relative;
+  cursor:pointer;
+  box-shadow:0 0 8px #600;
+}
+.switch::after{
+  content:"";
+  width:20px;
+  height:20px;
+  background:#700;
+  border-radius:50%;
+  position:absolute;
+  top:2px;
+  left:2px;
+  transition:.25s;
+}
+.switch.on{
+  background:#ff0000;
+  box-shadow:0 0 15px red, 0 0 30px red;
+}
+.switch.on::after{
+  left:24px;
+  background:#ff3b3b;
+  box-shadow:0 0 15px red;
+}
+
+/* RADIO */
+.radio-group{
+  background:#120000;
+  border-radius:14px;
+  padding:12px;
+  margin:12px 0;
+}
+.radio-group label{
+  display:block;
+  margin:8px 0;
+  cursor:pointer;
+}
+
+/* BOTÓN */
+button{
+  width:100%;
+  padding:15px;
+  background:red;
+  color:black;
+  font-weight:bold;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  margin-top:10px;
+  box-shadow:0 0 15px red;
+}
+button:active{transform:scale(.95)}
+
+/* OCULTO */
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="matrix" id="matrix"></div>
+
+<div class="panel">
+  <div class="title">MÉTODO 𝟓:𝟑𝟓</div>
+
+  <div class="option">AIM LOCK 🩸 <div class="switch" onclick="toggle(this)"></div></div>
+  <div class="option">RECOIL 🎯 <div class="switch" onclick="toggle(this)"></div></div>
+  <div class="option">AIM BOT 70% 💉 <div class="switch" onclick="toggle(this)"></div></div>
+  <div class="option">XIT 𝟓:𝟑𝟓 🏂🏻 <div class="switch" onclick="toggle(this)"></div></div>
+
+  <div class="radio-group">
+    <b>Elegir</b>
+    <label><input type="radio" name="zona" value="pecho"> Pecho</label>
+    <label><input type="radio" name="zona" value="cabeza"> Cabeza</label>
+    <label><input type="radio" name="zona" value="calibracion"> Calibración</label>
+  </div>
+
+  <!-- 🔥 BOTÓN ÚNICO -->
+  <button onclick="inyectar()">INYECTAR</button>
+</div>
+
+<!-- 🔒 APARTADO OCULTO PARA TUS COMANDOS -->
+<!-- 👉👉👉 PEGA TUS COMANDOS AQUÍ 👇👇👇 -->
+<textarea id="comandosOcultos" class="hidden">
+weapon.m1014.aim_smooth=enabled
+weapon.m1014.recoil_control=high
+weapon.m1014.aim_lock_assist=enabled
+aim.bot.enable on
+aim.bot.strength 1.20
+aim.bot.range 1.15
+aim.bot.delay 0
+aim.bot.lock on
+aim.bot.snap.enable on
+aim.bot.snap.speed 1.25
+aim.bot.snap.range 1.20
+aim.bot.snap.delay 0
+aim.bot.snap.bias 0
+aim.bot.track.enable on
+aim.bot.track.speed 1.18
+aim.bot.track.scale 1.12
+aim.bot.track.curve fast
+aim.bot.track.smooth 0
+aim.bot.track.deadzone 0
+aim.bot.focus.enable on
+aim.bot.focus.level 1.22
+aim.bot.focus.range 1.18
+aim.bot.focus.curve linear
+aim.bot.focus.response instant
+aim.bot.focus.filter off
+aim.bot.precision.enable on
+aim.bot.precision.base 1.20
+aim.bot.precision.scale 1.15
+aim.bot.precision.curve fast
+aim.bot.precision.smooth 0
+aim.bot.precision.stabilize on
+aim.bot.stability.enable on
+aim.bot.stability.level 1.25
+aim.bot.stability.range 1.20
+aim.bot.stability.curve soft
+aim.bot.stability.smooth 0
+aim.bot.stability.lock on
+aim.bot.assist.enable on
+aim.bot.assist.level 1.30
+aim.bot.assist.range 1.25
+aim.bot.assist.snap on
+aim.bot.assist.stick high
+aim.bot.assist.delay 0
+aim.bot.lockzone.size 0
+aim.bot.lockzone.bias 0
+aim.bot.lockzone.scale 1.10
+aim.bot.lockzone.filter off
+aim.bot.lockzone.response fast
+aim.bot.head.bias 1.15
+aim.bot.head.range 1.10
+aim.bot.head.priority high
+aim.bot.head.snap on
+aim.bot.head.stability max
+aim.bot.micro.adjust 1.08
+aim.bot.micro.curve linear
+aim.bot.micro.smooth 0
+aim.bot.micro.response instant
+aim.bot.micro.deadzone 0
+calibration.touch.base 1
+calibration.touch.scale 1.00
+calibration.touch.bias 0
+calibration.touch.range 1.00
+calibration.touch.curve linear
+calibration.touch.deadzone 0
+calibration.touch.smooth 0
+calibration.touch.filter off
+calibration.touch.response instant
+calibration.touch.precision high
+calibration.axis.x.center 0
+calibration.axis.y.center 0
+calibration.axis.x.scale 1.00
+calibration.axis.y.scale 1.00
+calibration.axis.x.bias 0
+calibration.axis.y.bias 0
+calibration.axis.x.curve linear
+calibration.axis.y.curve linear
+calibration.axis.x.deadzone 0
+calibration.axis.y.deadzone 0
+calibration.screen.align 1
+calibration.screen.center 1
+calibration.screen.range 1.00
+calibration.screen.scale 1.00
+calibration.screen.bias 0
+calibration.screen.curve linear
+calibration.screen.deadzone 0
+calibration.screen.smooth 0
+calibration.screen.filter off
+calibration.screen.response instant
+calibration.pointer.base 1
+calibration.pointer.scale 1.00
+calibration.pointer.bias 0
+calibration.pointer.range 1.00
+calibration.pointer.curve linear
+calibration.pointer.deadzone 0
+calibration.pointer.smooth 0
+calibration.pointer.filter off
+calibration.pointer.response instant
+calibration.pointer.precision high
+calibration.motion.base 1
+calibration.motion.scale 1.00
+calibration.motion.bias 0
+calibration.motion.range 1.00
+calibration.motion.curve linear
+calibration.motion.deadzone 0
+calibration.motion.smooth 0
+calibration.motion.filter off
+calibration.motion.response instant
+calibration.motion.precision high
+calibration.gesture.base 1
+calibration.gesture.scale 1.00
+calibration.gesture.bias 0
+calibration.gesture.range 1.00
+calibration.gesture.curve linear
+calibration.gesture.deadzone 0
+calibration.gesture.smooth 0
+calibration.gesture.filter off
+calibration.gesture.response instant
+calibration.gesture.precision high
+calibration.input.align 1
+calibration.input.center 1
+calibration.input.range 1.00
+calibration.input.scale 1.00
+calibration.input.bias 0
+calibration.input.curve linear
+calibration.input.deadzone 0
+calibration.input.smooth 0
+calibration.input.filter off
+calibration.input.response instant
+calibration.tracking.base 1
+calibration.tracking.scale 1.00
+calibration.tracking.bias 0
+calibration.tracking.range 1.00
+calibration.tracking.curve linear
+calibration.tracking.deadzone 0
+calibration.tracking.smooth 0
+calibration.tracking.filter off
+calibration.tracking.response instant
+calibration.tracking.precision high
+calibration.stability.base 1
+calibration.stability.scale 1.00
+calibration.stability.bias 0
+calibration.stability.range 1.00
+calibration.stability.curve linear
+calibration.stability.deadzone 0
+calibration.stability.smooth 0
+calibration.stability.filter off
+calibration.stability.response instant
+calibration.stability.precision high
+calibration.final.align 1
+calibration.final.center 1
+calibration.final.range 1.00
+calibration.final.scale 1.00
+calibration.final.bias 0
+calibration.final.curve linear
+calibration.final.deadzone 0
+calibration.final.smooth 0
+calibration.final.filter off
+calibration.final.response instant
+recoil.dynamic.enable 1
+recoil.dynamic.force 0.44
+recoil.dynamic.speed 0.87
+recoil.dynamic.range 1.05
+recoil.dynamic.curve linear
+recoil.dynamic.balance center
+recoil.dynamic.filter off
+recoil.dynamic.smooth 0
+recoil.dynamic.deadzone 0
+recoil.dynamic.threshold 0
+recoil.adapt.enable 1
+recoil.adapt.level 0.62
+recoil.adapt.speed 0.85
+recoil.adapt.range 1.10
+recoil.adapt.curve fast
+recoil.adapt.force 0.40
+recoil.adapt.balance perfect
+recoil.adapt.response instant
+recoil.adapt.filter off
+recoil.adapt.smooth 0
+recoil.vector.x.reduce 0.22
+recoil.vector.y.reduce 0.42
+recoil.vector.x.speed 0.80
+recoil.vector.y.speed 0.88
+recoil.vector.x.limit 0.18
+recoil.vector.y.limit 0.28
+recoil.vector.x.curve fast
+recoil.vector.y.curve fast
+recoil.vector.x.deadzone 0
+recoil.vector.y.deadzone 0
+recoil.vector.x.smooth 0
+recoil.vector.y.smooth 0
+recoil.axis.lock 1
+recoil.axis.lock.x 0
+recoil.axis.lock.y 1
+recoil.axis.balance 0.50
+recoil.axis.response instant
+recoil.axis.precision ultra
+recoil.axis.stability 1
+recoil.axis.compensation 1
+recoil.axis.correction 0.38
+recoil.axis.filter off
+recoil.axis.noise 0
+recoil.axis.jitter 0
+recoil.axis.latency low
+recoil.axis.sync on
+recoil.axis.refresh 120
+recoil.axis.buffer 0
+recoil.axis.flow smooth
+recoil.axis.range 1.00
+recoil.axis.force 0.41
+recoil.axis.speed 0.86
+recoil.axis.curve linear
+recoil.axis.release fast
+recoil.lock.enable 1
+recoil.lock.force 0.36
+recoil.lock.range 0.65
+recoil.lock.speed 0.82
+recoil.lock.curve soft
+recoil.lock.balance center
+recoil.lock.stability 1
+recoil.lock.precision high
+recoil.lock.filter off
+recoil.lock.smooth 0
+recoil.lock.deadzone 0
+recoil.lock.delay 0
+recoil.lock.response instant
+recoil.lock.adaptive on
+recoil.lock.dynamic on
+recoil.anchor.lock 1
+recoil.anchor.center 1
+recoil.anchor.force 0.32
+recoil.anchor.speed 0.80
+recoil.anchor.range 0.60
+recoil.anchor.curve linear
+recoil.anchor.balance center
+recoil.anchor.filter off
+recoil.anchor.smooth 0
+recoil.anchor.deadzone 0
+recoil.anchor.response instant
+recoil.anchor.release fast
+recoil.path.lock 1
+recoil.path.force 0.39
+recoil.path.speed 0.84
+recoil.path.range 1.05
+recoil.path.curve fast
+recoil.path.balance center
+recoil.path.precision high
+recoil.path.filter off
+recoil.path.smooth 0
+recoil.path.deadzone 0
+recoil.path.response instant
+recoil.path.release fast
+recoil.steady.enable 1
+recoil.steady.force 0.37
+recoil.steady.speed 0.83
+recoil.steady.range 0.95
+recoil.steady.curve linear
+recoil.steady.balance perfect
+recoil.steady.precision ultra
+recoil.steady.filter off
+recoil.steady.smooth 0
+recoil.steady.deadzone 0
+recoil.steady.response instant
+recoil.steady.release fast
+recoil.flow.lock 1
+recoil.flow.force 0.40
+recoil.flow.speed 0.88
+recoil.flow.range 1.12
+recoil.flow.curve fast
+recoil.flow.balance perfect
+recoil.flow.precision ultra
+recoil.flow.filter off
+recoil.flow.smooth 0
+recoil.flow.deadzone 0
+recoil.flow.response instant
+recoil.flow.release fast
+recoil.comp.lock 1
+recoil.comp.force 0.46
+recoil.comp.speed 0.90
+recoil.comp.range 1.20
+recoil.comp.curve aggressive
+recoil.comp.balance perfect
+recoil.comp.precision ultra
+recoil.comp.filter off
+recoil.comp.smooth 0
+recoil.comp.deadzone 0
+recoil.comp.response instant
+recoil.comp.release fast
+recoil.track.lock 1
+recoil.track.force 0.43
+recoil.track.speed 0.89
+recoil.track.range 1.15
+recoil.track.curve fast
+recoil.track.balance center
+recoil.track.precision high
+recoil.track.filter off
+recoil.track.smooth 0
+recoil.track.deadzone 0
+recoil.track.response instant
+recoil.track.release fast
+recoil.align.lock 1
+recoil.align.force 0.35
+recoil.align.speed 0.81
+recoil.align.range 0.85
+recoil.align.curve soft
+recoil.align.balance center
+recoil.align.precision high
+recoil.align.filter off
+recoil.align.smooth 0
+recoil.align.deadzone 0
+recoil.align.response instant
+recoil.align.release fast
+recoil.center.lock 1
+recoil.center.force 0.42
+recoil.center.speed 0.87
+recoil.center.range 0.90
+recoil.center.curve linear
+recoil.center.balance perfect
+recoil.center.precision ultra
+recoil.center.filter off
+recoil.center.smooth 0
+recoil.center.deadzone 0
+recoil.center.response instant
+recoil.center.release fast
+recoil.stability.lock 1
+recoil.stability.force 0.48
+recoil.stability.speed 0.92
+recoil.stability.range 1.25
+recoil.stability.curve fast
+recoil.stability.balance perfect
+recoil.stability.precision ultra
+recoil.stability.filter off
+recoil.stability.smooth 0
+recoil.stability.deadzone 0
+recoil.stability.response instant
+recoil.stability.release fast
+recoil.final.lock2 1
+recoil.final.force2 0.44
+recoil.final.speed2 0.89
+recoil.final.range2 1.18
+recoil.final.curve2 aggressive
+recoil.final.balance2 perfect
+recoil.final.precision2 ultra
+recoil.final.filter2 off
+recoil.final.smooth2 0
+recoil.final.deadzone2 0
+recoil.final.response2 instant
+recoil.final.release2 fast
+recoil.enable 1
+recoil.level ultra
+recoil.mode adaptive
+recoil.profile pro
+recoil.strength 0.45
+recoil.reduce 1
+recoil.vertical.limit 0.30
+recoil.horizontal.limit 0.20
+recoil.vertical.force 0.40
+recoil.horizontal.force 0.25
+recoil.vertical.speed 0.85
+recoil.horizontal.speed 0.80
+recoil.smooth 0
+recoil.filter off
+recoil.delay 0
+recoil.compensation 1
+recoil.comp.factor 0.55
+recoil.comp.curve linear
+recoil.comp.response fast
+recoil.comp.balance perfect
+recoil.stability 1
+recoil.stability.level 0.60
+recoil.stability.force 0.50
+recoil.stability.range 1.10
+recoil.stability.speed 0.90
+recoil.pull.down 0.45
+recoil.pull.up 0
+recoil.pull.left 0
+recoil.pull.right 0
+recoil.drag 0.20
+recoil.friction 0.25
+recoil.damping 0.35
+recoil.damp.speed 0.85
+recoil.recenter 0.40
+recoil.recenter.time 1
+recoil.recenter.speed 0.88
+recoil.snap.reset 1
+recoil.snap.time 0
+recoil.snap.speed 1.00
+recoil.recovery 1
+recoil.recovery.time 1
+recoil.recovery.speed 0.92
+recoil.micro.adjust 0.18
+recoil.micro.force 0.22
+recoil.micro.range 0.35
+recoil.micro.speed 0.75
+recoil.comp.vertical_gain 1.20
+recoil.comp.horizontal_gain 1.05
+recoil.comp.acceleration 1.10
+recoil.comp.scale 1.00
+recoil.comp.limit none
+recoil.comp.threshold 0
+recoil.comp.deadzone 0
+recoil.comp.smooth 0
+recoil.comp.jitter 0
+recoil.comp.noise 0
+recoil.pattern.lock 1
+recoil.pattern.stable 1
+recoil.pattern.speed 0.90
+recoil.pattern.force 0.48
+recoil.pattern.range 1.00
+recoil.pattern.curve fast
+recoil.pattern.balance center
+recoil.axis.y.reduce 0.45
+recoil.axis.x.reduce 0.25
+recoil.axis.y.speed 0.88
+recoil.axis.x.speed 0.82
+recoil.axis.y.limit 0.30
+recoil.axis.x.limit 0.20
+recoil.axis.y.smooth 0
+recoil.axis.x.smooth 0
+recoil.axis.y.deadzone 0
+recoil.axis.x.deadzone 0
+recoil.sensor.filter off
+recoil.sensor.precision ultra
+recoil.sensor.latency low
+recoil.sensor.polling 1000
+recoil.sensor.gain 1.15
+recoil.sensor.scale 1.00
+recoil.sensor.curve linear
+recoil.sensor.dynamic on
+recoil.sensor.adaptive on
+recoil.control.mode pro
+recoil.control.force 0.42
+recoil.control.speed 0.88
+recoil.control.range 1.15
+recoil.control.balance perfect
+recoil.control.flow smooth
+recoil.control.latency low
+recoil.control.buffer 0
+recoil.control.refresh 120
+recoil.control.sensitivity 1.10
+recoil.control.acceleration 1.12
+recoil.control.curve aggressive
+recoil.control.linear true
+recoil.control.dynamic on
+recoil.control.adaptive on
+recoil.frame.sync on
+recoil.frame.rate 120
+recoil.frame.buffer 0
+recoil.time.step 1
+recoil.time.delay 0
+recoil.time.reset fast
+recoil.time.recover 1
+recoil.time.stable 1
+recoil.energy.level high
+recoil.energy.flow smooth
+recoil.energy.balance perfect
+recoil.energy.boost 1.08
+recoil.energy.limit none
+recoil.motion.sync on
+recoil.motion.gain 1.05
+recoil.motion.curve linear
+recoil.motion.filter off
+recoil.input.scale 1.00
+recoil.input.gain 1.20
+recoil.input.accel 1.10
+recoil.input.deadzone 0
+recoil.input.smooth 0
+recoil.input.response instant
+recoil.path.stable 1
+recoil.path.smooth 0
+recoil.path.curve fast
+recoil.path.limit none
+recoil.align.force 0.38
+recoil.align.speed 0.86
+recoil.align.range 0.95
+recoil.anchor.enable 1
+recoil.anchor.force 0.34
+recoil.anchor.range 0.55
+recoil.trace.level 0.72
+recoil.trace.smooth 0.14
+recoil.correct.level 0.58
+recoil.correct.speed 0.83
+recoil.focus.level 0.70
+recoil.focus.range 1.00
+recoil.hold.level 0.36
+recoil.hold.time 5
+recoil.upward.block 1
+recoil.downward.boost 0.50
+recoil.cross.balance 0.30
+recoil.edge.control 0.38
+recoil.precision.boost 1.15
+recoil.fine.tune 0.20
+recoil.center.force 0.40
+recoil.center.range 0.75
+recoil.center.snap 0.28
+recoil.track.enable 1
+recoil.track.speed 0.90
+recoil.track.smooth 0.16
+recoil.track.range 1.10
+recoil.track.response instant
+recoil.predict.enable 1
+recoil.predict.factor 0.42
+recoil.predict.time 1
+recoil.target.weight 0.56
+recoil.zone.inner 0.18
+recoil.zone.outer 1.40
+recoil.zone.fade 0.10
+recoil.limit.soft 0.35
+recoil.limit.hard 0.20
+recoil.limit.release fast
+recoil.offset.x 0
+recoil.offset.y 0
+recoil.offset.z 0
+recoil.balance.auto on
+recoil.balance.vertical 0.60
+recoil.balance.horizontal 0.40
+recoil.flow.stable 1
+recoil.flow.smooth 0
+recoil.flow.curve linear
+recoil.comp.final 0.50
+recoil.final.lock 1
+recoil.final.stability 1
+recoil.final.force 0.45
+recoil.final.speed 0.88
+recoil.final.range 1.10
+recoil.final.precision high
+recoil.final.response instant
+recoil.final.deadzone 0
+recoil.final.smooth 0
+recoil.final.filter off
+recoil.final.delay 0
+recoil.final.release fast
+aim.lock.enable 1
+aim.lock.level 1
+aim.lock.mode adaptive
+aim.lock.profile pro
+aim.lock.power 0.45
+aim.lock.range 1.25
+aim.lock.speed 0.95
+aim.lock.snap 0.40
+aim.lock.pull 0.35
+aim.lock.follow 0.85
+aim.lock.vertical 0.55
+aim.lock.horizontal 0.35
+aim.lock.precision high
+aim.lock.response instant
+aim.lock.bias.head 0.60
+aim.lock.bias.body 0.40
+aim.lock.deadzone 0
+aim.lock.smooth 0
+aim.lock.filter off
+aim.lock.jitter 0
+aim.lock.noise 0
+aim.lock.delay 0
+aim.lock.release fast
+aim.lock.friction 0.30
+aim.lock.drag 0.25
+aim.lock.magnet 0.50
+aim.lock.stick 0.55
+aim.lock.snap.power 0.45
+aim.lock.snap.time 0
+aim.lock.track.enable 1
+aim.lock.track.speed 0.90
+aim.lock.track.range 1.30
+aim.lock.track.precision ultra
+aim.lock.track.stability 1
+aim.lock.track.response instant
+aim.lock.predict.enable 1
+aim.lock.predict.factor 0.40
+aim.lock.predict.time 1
+aim.lock.center.force 0.35
+aim.lock.center.range 0.80
+aim.lock.center.snap 0.30
+aim.lock.vertical.pull 0.50
+aim.lock.vertical.limit none
+aim.lock.vertical.speed 0.90
+aim.lock.vertical.curve fast
+aim.lock.horizontal.pull 0.30
+aim.lock.horizontal.speed 0.85
+aim.lock.horizontal.curve linear
+aim.lock.head.priority high
+aim.lock.head.snap 0.55
+aim.lock.head.range 0.75
+aim.lock.head.force 0.45
+aim.lock.micro.enable 1
+aim.lock.micro.force 0.20
+aim.lock.micro.range 0.40
+aim.lock.micro.speed 0.70
+aim.lock.flick.enable 1
+aim.lock.flick.power 0.60
+aim.lock.flick.speed 1.10
+aim.lock.flick.range 0.90
+aim.lock.recoil.reduce 1
+aim.lock.recoil.force 0.40
+aim.lock.recoil.stability 1
+aim.lock.recoil.smooth 0
+aim.lock.stability.level 1
+aim.lock.stability.force 0.50
+aim.lock.balance perfect
+aim.lock.flow smooth
+aim.lock.latency low
+aim.lock.buffer 0
+aim.lock.refresh 120
+aim.lock.polling 1000
+aim.lock.sensitivity 1.20
+aim.lock.scale 1.10
+aim.lock.gain 1.30
+aim.lock.acceleration 1.15
+aim.lock.curve aggressive
+aim.lock.limit none
+aim.lock.threshold 0
+aim.lock.linear true
+aim.lock.dynamic on
+aim.lock.adaptive on
+aim.lock.final.boost 0.50
+aim.lock.zone.inner 0.20
+aim.lock.zone.outer 1.50
+aim.lock.zone.fade 0.10
+aim.lock.weight.head 0.70
+aim.lock.weight.body 0.30
+aim.lock.offset.x 0
+aim.lock.offset.y 0
+aim.lock.offset.z 0
+aim.lock.align.force 0.42
+aim.lock.align.speed 0.88
+aim.lock.align.range 1.10
+aim.lock.anchor.enable 1
+aim.lock.anchor.force 0.36
+aim.lock.anchor.range 0.60
+aim.lock.capture.enable 1
+aim.lock.capture.range 1.40
+aim.lock.capture.speed 0.92
+aim.lock.grip.level 0.48
+aim.lock.trace.level 0.77
+aim.lock.trace.smooth 0.15
+aim.lock.correct.level 0.60
+aim.lock.correct.speed 0.85
+aim.lock.focus.level 0.72
+aim.lock.focus.range 1.00
+aim.lock.hold.level 0.38
+aim.lock.hold.time 5
+aim.lock.pull_up.force 0.64
+aim.lock.pull_up.speed 0.90
+aim.lock.vertical_gain 1.15
+aim.lock.horizontal_gain 1.05
+aim.lock.snap_force 0.47
+aim.lock.snap_speed 0.88
+aim.lock.micro_adjust 0.25
+aim.lock.track_speed 0.93
+aim.lock.track_smooth 0.18
+aim.lock.head_bias 0.70
+aim.lock.recoil_comp 0.52
+aim.lock.recenter 0.33
+aim.lock.prediction 0.69
+aim.lock.target_weight 0.58
+aim.lock.zone_limit 0.12
+aim.lock.edge_control 0.40
+aim.lock.precision_boost 1.20
+aim.lock.fine_tune 0.21
+aim.lock.upward_assist 0.66
+aim.lock.cross_pull 0.34
+aim.lock.motion_sync on
+aim.lock.motion_gain 1.05
+aim.lock.motion_curve linear
+aim.lock.motion_filter off
+aim.lock.input_latency low
+aim.lock.input_boost 1.10
+aim.lock.input_scale 1.00
+aim.lock.input_deadzone 0
+aim.lock.input_smooth 0
+aim.lock.input_response instant
+aim.lock.path.stable 1
+aim.lock.path.smooth 0
+aim.lock.path.curve fast
+aim.lock.path.limit none
+aim.lock.frame.sync on
+aim.lock.frame.rate 120
+aim.lock.frame.buffer 0
+aim.lock.time.step 1
+aim.lock.time.delay 0
+aim.lock.time.release fast
+aim.lock.time.snap 0
+aim.lock.time.track 1
+aim.lock.energy.level high
+aim.lock.energy.flow smooth
+aim.lock.energy.balance perfect
+aim.lock.energy.boost 1.10
+aim.lock.energy.limit none
+aim.lock.sensor.precision ultra
+aim.lock.sensor.filter off
+aim.lock.sensor.noise 0
+aim.lock.sensor.jitter 0
+aim.lock.sensor.latency low
+aim.lock.sensor.polling 1000
+aim.lock.sensor.scale 1.00
+aim.lock.sensor.gain 1.20
+aim.lock.sensor.accel 1.10
+aim.lock.sensor.curve linear
+aim.lock.sensor.limit none
+aim.lock.sensor.threshold 0
+aim.lock.sensor.dynamic on
+aim.lock.sensor.adaptive on
+aim.lock.sensor.final 0.50
+aim.lock.control.mode pro
+aim.lock.control.speed 0.95
+aim.lock.control.force 0.45
+aim.lock.control.range 1.25
+aim.lock.control.snap 0.40
+aim.lock.control.pull 0.35
+aim.lock.control.follow 0.85
+aim.lock.control.vertical 0.55
+aim.lock.control.horizontal 0.35
+aim.lock.control.precision high
+aim.lock.control.response instant
+aim.lock.control.deadzone 0
+aim.lock.control.smooth 0
+aim.lock.control.filter off
+aim.lock.control.jitter 0
+aim.lock.control.noise 0
+aim.lock.control.delay 0
+aim.lock.control.release fast
+aim.lock.control.friction 0.30
+aim.lock.control.drag 0.25
+aim.lock.control.magnet 0.50
+aim.lock.control.stick 0.55
+aim.lock.control.snap_power 0.45
+aim.lock.control.snap_time 0
+aim.lock.control.track 1
+aim.lock.control.predict 1
+aim.lock.control.center 0.35
+aim.lock.control.vertical_pull 0.50
+aim.lock.control.horizontal_pull 0.30
+aim.lock.control.head_priority high
+aim.lock.control.micro 1
+aim.lock.control.flick 1
+aim.lock.control.recoil 1
+aim.lock.control.stability 1
+aim.lock.control.balance perfect
+aim.lock.control.flow smooth
+aim.lock.control.latency low
+aim.lock.control.buffer 0
+aim.lock.control.refresh 120
+aim.lock.control.polling 1000
+aim.lock.control.sensitivity 1.20
+aim.lock.control.scale 1.10
+aim.lock.control.gain 1.30
+aim.lock.control.acceleration 1.15
+aim.lock.control.curve aggressive
+aim.lock.control.limit none
+aim.lock.control.threshold 0
+aim.lock.control.linear true
+aim.lock.control.dynamic on
+aim.lock.control.adaptive on
+aim.lock.control.final 0.50
+aim.lock.enable 1
+aim.lock.level 1
+aim.lock.power 0.45
+aim.lock.range 1.25
+aim.lock.speed 0.95
+aim.lock.snap 0.40
+aim.lock.pull 0.35
+aim.lock.follow 0.85
+aim.lock.vertical 0.55
+aim.lock.horizontal 0.35
+aim.lock.precision high
+aim.lock.response instant
+aim.lock.bias.head 0.60
+aim.lock.bias.body 0.40
+aim.lock.deadzone 0
+aim.lock.smooth 0
+aim.lock.filter off
+aim.lock.jitter 0
+aim.lock.noise 0
+aim.lock.delay 0
+aim.lock.release fast
+aim.lock.friction 0.30
+aim.lock.drag 0.25
+aim.lock.magnet 0.50
+aim.lock.stick 0.55
+aim.lock.snap.power 0.45
+aim.lock.snap.time 0
+aim.lock.track.enable 1
+aim.lock.track.speed 0.90
+aim.lock.track.range 1.30
+aim.lock.track.precision ultra
+aim.lock.track.stability 1
+aim.lock.track.response instant
+aim.lock.predict.enable 1
+aim.lock.predict.factor 0.40
+aim.lock.predict.time 1
+aim.lock.center.force 0.35
+aim.lock.center.range 0.80
+aim.lock.center.snap 0.30
+aim.lock.vertical.pull 0.50
+aim.lock.vertical.limit none
+aim.lock.vertical.speed 0.90
+aim.lock.vertical.curve fast
+aim.lock.horizontal.pull 0.30
+aim.lock.horizontal.speed 0.85
+aim.lock.horizontal.curve linear
+aim.lock.head.priority high
+aim.lock.head.snap 0.55
+aim.lock.head.range 0.75
+aim.lock.head.force 0.45
+aim.lock.micro.enable 1
+aim.lock.micro.force 0.20
+aim.lock.micro.range 0.40
+aim.lock.micro.speed 0.70
+aim.lock.flick.enable 1
+aim.lock.flick.power 0.60
+aim.lock.flick.speed 1.10
+aim.lock.flick.range 0.90
+aim.lock.recoil.reduce 1
+aim.lock.recoil.force 0.40
+aim.lock.recoil.stability 1
+aim.lock.recoil.smooth 0
+aim.lock.stability.level 1
+aim.lock.stability.force 0.50
+aim.lock.balance perfect
+aim.lock.flow smooth
+aim.lock.latency low
+aim.lock.buffer 0
+aim.lock.refresh 120
+aim.lock.polling 1000
+aim.lock.sensitivity 1.20
+aim.lock.scale 1.10
+aim.lock.gain 1.30
+aim.lock.acceleration 1.15
+aim.lock.curve aggressive
+aim.lock.limit none
+aim.lock.threshold 0
+aim.lock.linear true
+aim.lock.dynamic on
+aim.lock.adaptive on
+aim.lock.final.boost 0.50
+aim.lock.dynamic.bias 0.10
+aim.lock.dynamic.bias 0.12
+aim.lock.dynamic.bias 0.14
+aim.lock.dynamic.bias 0.16
+aim.lock.dynamic.bias 0.18
+aim.lock.dynamic.bias 0.20
+aim.lock.dynamic.bias 0.22
+aim.lock.dynamic.bias 0.24
+aim.lock.dynamic.bias 0.26
+aim.lock.dynamic.bias 0.28
+aim.lock.micro.adjust 0.05
+aim.lock.micro.adjust 0.06
+aim.lock.micro.adjust 0.07
+aim.lock.micro.adjust 0.08
+aim.lock.micro.adjust 0.09
+aim.lock.micro.adjust 0.10
+aim.lock.micro.adjust 0.11
+aim.lock.micro.adjust 0.12
+aim.lock.micro.adjust 0.13
+aim.lock.micro.adjust 0.14
+aim.lock.auto.center 0.20
+aim.lock.auto.center 0.25
+aim.lock.auto.center 0.30
+aim.lock.auto.center 0.35
+aim.lock.auto.center 0.40
+aim.lock.auto.center 0.45
+aim.lock.auto.center 0.50
+aim.lock.auto.center 0.55
+aim.lock.auto.center 0.60
+aim.lock.auto.center 0.65
+aim.lock.pull.force 0.15
+aim.lock.pull.force 0.18
+aim.lock.pull.force 0.21
+aim.lock.pull.force 0.24
+aim.lock.pull.force 0.27
+aim.lock.pull.force 0.30
+aim.lock.pull.force 0.33
+aim.lock.pull.force 0.36
+aim.lock.pull.force 0.39
+aim.lock.pull.force 0.42
+aim.lock.stickiness 0.30
+aim.lock.stickiness 0.35
+aim.lock.stickiness 0.40
+aim.lock.stickiness 0.45
+aim.lock.stickiness 0.50
+aim.lock.stickiness 0.55
+aim.lock.stickiness 0.60
+aim.lock.stickiness 0.65
+aim.lock.stickiness 0.70
+aim.lock.stickiness 0.75
+aim.lock.head.priority 0.40
+aim.lock.head.priority 0.45
+aim.lock.head.priority 0.50
+aim.lock.head.priority 0.55
+aim.lock.head.priority 0.60
+aim.lock.head.priority 0.65
+aim.lock.head.priority 0.70
+aim.lock.head.priority 0.75
+aim.lock.head.priority 0.80
+aim.lock.head.priority 0.85
+aim.lock.reaction.time 5
+aim.lock.reaction.time 4
+aim.lock.reaction.time 3
+aim.lock.reaction.time 2
+aim.lock.reaction.time 1
+aim.lock.reaction.time 0
+aim.lock.snap.power 0.20
+aim.lock.snap.power 0.25
+aim.lock.snap.power 0.30
+aim.lock.snap.power 0.35
+aim.lock.snap.power 0.40
+aim.lock.snap.power 0.45
+aim.lock.snap.power 0.50
+aim.lock.snap.power 0.55
+aim.lock.snap.power 0.60
+aim.lock.snap.power 0.65
+aim.lock.drag.force 0.10
+aim.lock.drag.force 0.12
+aim.lock.drag.force 0.14
+aim.lock.drag.force 0.16
+aim.lock.drag.force 0.18
+aim.lock.drag.force 0.20
+aim.lock.drag.force 0.22
+aim.lock.drag.force 0.24
+aim.lock.drag.force 0.26
+aim.lock.drag.force 0.28
+aim.lock.follow.speed 0.70
+aim.lock.follow.speed 0.75
+aim.lock.follow.speed 0.80
+aim.lock.follow.speed 0.85
+aim.lock.follow.speed 0.90
+aim.lock.follow.speed 0.95
+aim.lock.follow.speed 1.00
+aim.lock.follow.speed 1.05
+aim.lock.follow.speed 1.10
+aim.lock.follow.speed 1.15
+aim.lock.stabilizer.level 0.20
+aim.lock.stabilizer.level 0.25
+aim.lock.stabilizer.level 0.30
+aim.lock.stabilizer.level 0.35
+aim.lock.stabilizer.level 0.40
+aim.lock.stabilizer.level 0.45
+aim.lock.stabilizer.level 0.50
+aim.lock.stabilizer.level 0.55
+aim.lock.stabilizer.level 0.60
+aim.lock.stabilizer.level 0.65
+aim.lock.prediction.factor 0.30
+aim.lock.prediction.factor 0.35
+aim.lock.prediction.factor 0.40
+aim.lock.prediction.factor 0.45
+aim.lock.prediction.factor 0.50
+aim.lock.prediction.factor 0.55
+aim.lock.prediction.factor 0.60
+aim.lock.prediction.factor 0.65
+aim.lock.prediction.factor 0.70
+aim.lock.prediction.factor 0.75
+aim.lock.magnet.force 0.25
+aim.lock.magnet.force 0.30
+aim.lock.magnet.force 0.35
+aim.lock.magnet.force 0.40
+aim.lock.magnet.force 0.45
+aim.lock.magnet.force 0.50
+aim.lock.magnet.force 0.55
+aim.lock.magnet.force 0.60
+aim.lock.magnet.force 0.65
+aim.lock.magnet.force 0.70
+aim.lock.vertical.bias 0.15
+aim.lock.vertical.bias 0.18
+aim.lock.vertical.bias 0.21
+aim.lock.vertical.bias 0.24
+aim.lock.vertical.bias 0.27
+aim.lock.vertical.bias 0.30
+aim.lock.vertical.bias 0.33
+aim.lock.vertical.bias 0.36
+aim.lock.vertical.bias 0.39
+aim.lock.vertical.bias 0.42
+aim.lock.horizontal.bias 0.15
+aim.lock.horizontal.bias 0.18
+aim.lock.horizontal.bias 0.21
+aim.lock.horizontal.bias 0.24
+aim.lock.horizontal.bias 0.27
+aim.lock.horizontal.bias 0.30
+aim.lock.horizontal.bias 0.33
+aim.lock.horizontal.bias 0.36
+aim.lock.horizontal.bias 0.39
+aim.lock.horizontal.bias 0.42
+aim.lock.final.boost 0.30
+aim.lock.final.boost 0.35
+aim.lock.final.boost 0.40
+aim.lock.final.boost 0.45
+aim.lock.final.boost 0.50
+aim.lock.final.boost 0.55
+aim.lock.final.boost 0.60
+aim.lock.final.boost 0.65
+aim.lock.final.boost 0.70
+aim.lock.final.boost 0.75
+aim.lock.enable 1
+aim.lock.strength 0.30
+aim.lock.range 1.10
+aim.lock.snap 0.20
+aim.lock.smooth 0.10
+aim.lock.enable 1
+aim.lock.strength 0.35
+aim.lock.range 1.12
+aim.lock.snap 0.22
+aim.lock.smooth 0.08
+aim.lock.enable 1
+aim.lock.strength 0.40
+aim.lock.range 1.14
+aim.lock.snap 0.25
+aim.lock.smooth 0.06
+aim.lock.enable 1
+aim.lock.strength 0.45
+aim.lock.range 1.16
+aim.lock.snap 0.28
+aim.lock.smooth 0.05
+aim.lock.enable 1
+aim.lock.strength 0.50
+aim.lock.range 1.18
+aim.lock.snap 0.30
+aim.lock.smooth 0.04
+aim.lock.enable 1
+aim.lock.strength 0.55
+aim.lock.range 1.20
+aim.lock.snap 0.32
+aim.lock.smooth 0.03
+aim.lock.enable 1
+aim.lock.strength 0.60
+aim.lock.range 1.22
+aim.lock.snap 0.35
+aim.lock.smooth 0.02
+aim.lock.enable 1
+aim.lock.strength 0.65
+aim.lock.range 1.24
+aim.lock.snap 0.38
+aim.lock.smooth 0.01
+aim.lock.enable 1
+aim.lock.strength 0.70
+aim.lock.range 1.26
+aim.lock.snap 0.40
+aim.lock.smooth 0
+aim.lock.enable 1
+aim.lock.strength 0.75
+aim.lock.range 1.28
+aim.lock.snap 0.42
+aim.lock.smooth 0
+aim.lock.enable 1
+aim.lock.strength 0.80
+aim.lock.range 1.30
+aim.lock.snap 0.45
+aim.lock.smooth 0
+aim.lock.enable 1
+aim.lock.strength 0.85
+aim.lock.range 1.32
+aim.lock.snap 0.48
+aim.lock.smooth 0
+aim.lock.enable 1
+aim.lock.strength 0.90
+aim.lock.range 1.34
+aim.lock.snap 0.50
+aim.lock.smooth 0
+aim.lock.enable 1
+aim.lock.strength 0.95
+aim.lock.range 1.36
+aim.lock.snap 0.52
+aim.lock.smooth 0
+aim.lock.enable 1
+aim.lock.strength 1.00
+aim.lock.range 1.38
+aim.lock.snap 0.55
+aim.lock.smooth 0
+aim.lock.head.bias 0.20
+aim.lock.head.bias 0.25
+aim.lock.head.bias 0.30
+aim.lock.head.bias 0.35
+aim.lock.head.bias 0.40
+aim.lock.head.bias 0.45
+aim.lock.head.bias 0.50
+aim.lock.head.bias 0.55
+aim.lock.head.bias 0.60
+aim.lock.head.bias 0.65
+aim.lock.vertical.pull 0.10
+aim.lock.vertical.pull 0.12
+aim.lock.vertical.pull 0.14
+aim.lock.vertical.pull 0.16
+aim.lock.vertical.pull 0.18
+aim.lock.vertical.pull 0.20
+aim.lock.vertical.pull 0.22
+aim.lock.vertical.pull 0.24
+aim.lock.vertical.pull 0.26
+aim.lock.vertical.pull 0.28
+aim.lock.horizontal.glue 0.15
+aim.lock.horizontal.glue 0.18
+aim.lock.horizontal.glue 0.21
+aim.lock.horizontal.glue 0.24
+aim.lock.horizontal.glue 0.27
+aim.lock.horizontal.glue 0.30
+aim.lock.horizontal.glue 0.33
+aim.lock.horizontal.glue 0.36
+aim.lock.horizontal.glue 0.39
+aim.lock.horizontal.glue 0.42
+aim.lock.tracking.speed 0.60
+aim.lock.tracking.speed 0.65
+aim.lock.tracking.speed 0.70
+aim.lock.tracking.speed 0.75
+aim.lock.tracking.speed 0.80
+aim.lock.tracking.speed 0.85
+aim.lock.tracking.speed 0.90
+aim.lock.tracking.speed 0.95
+aim.lock.tracking.speed 1.00
+aim.lock.tracking.speed 1.05
+aim.lock.friction 0.20
+aim.lock.friction 0.25
+aim.lock.friction 0.30
+aim.lock.friction 0.35
+aim.lock.friction 0.40
+aim.lock.friction 0.45
+aim.lock.friction 0.50
+aim.lock.friction 0.55
+aim.lock.friction 0.60
+aim.lock.friction 0.65
+aim.lock.magnet.range 1.10
+aim.lock.magnet.range 1.15
+aim.lock.magnet.range 1.20
+aim.lock.magnet.range 1.25
+aim.lock.magnet.range 1.30
+aim.lock.magnet.range 1.35
+aim.lock.magnet.range 1.40
+aim.lock.magnet.range 1.45
+aim.lock.magnet.range 1.50
+aim.lock.magnet.range 1.55
+aim.lock.release.delay 0
+aim.lock.release.delay 1
+aim.lock.release.delay 2
+aim.lock.release.delay 3
+aim.lock.release.delay 4
+aim.lock.release.delay 5
+aim.lock.release.delay 6
+aim.lock.release.delay 7
+aim.lock.release.delay 8
+aim.lock.release.delay 9
+xitsens.pointer_gain = 1.2
+xitsens.pointer_scale = 1.1
+xitsens.pointer_deadzone = 0
+xitsens.pointer_latency = 0
+xitsens.pointer_smoothing = 0
+xitsens.pointer_filter = off
+xitsens.pointer_curve = linear
+xitsens.pointer_boost = 1
+xitsens.pointer_precision = high
+xitsens.pointer_stability = 1
+xitsens.touch_gain = 1.3
+xitsens.touch_scale = 1.2
+xitsens.touch_deadzone = 0
+xitsens.touch_latency = 0
+xitsens.touch_smoothing = 0
+xitsens.touch_filter = off
+xitsens.touch_curve = linear
+xitsens.touch_boost = 1
+xitsens.touch_precision = ultra
+xitsens.touch_stability = 1
+xitsens.aim_gain = 1.4
+xitsens.aim_scale = 1.3
+xitsens.aim_deadzone = 0
+xitsens.aim_latency = 0
+xitsens.aim_smoothing = 0
+xitsens.aim_filter = off
+xitsens.aim_curve = linear
+xitsens.aim_boost = 1
+xitsens.aim_precision = ultra
+xitsens.aim_stability = 1
+xitsens.camera_gain = 1.3
+xitsens.camera_scale = 1.2
+xitsens.camera_deadzone = 0
+xitsens.camera_latency = 0
+xitsens.camera_smoothing = 0
+xitsens.camera_filter = off
+xitsens.camera_curve = linear
+xitsens.camera_boost = 1
+xitsens.camera_precision = high
+xitsens.camera_stability = 1
+xitsens.flick_gain = 1.6
+xitsens.flick_scale = 1.4
+xitsens.flick_deadzone = 0
+xitsens.flick_latency = 0
+xitsens.flick_smoothing = 0
+xitsens.flick_filter = off
+xitsens.flick_curve = fast
+xitsens.flick_boost = 1
+xitsens.flick_precision = ultra
+xitsens.flick_stability = 1
+xitsens.snap_gain = 1.5
+xitsens.snap_scale = 1.3
+xitsens.snap_deadzone = 0
+xitsens.snap_latency = 0
+xitsens.snap_smoothing = 0
+xitsens.snap_filter = off
+xitsens.snap_curve = linear
+xitsens.snap_boost = 1
+xitsens.snap_precision = ultra
+xitsens.snap_stability = 1
+xitsens.track_gain = 1.4
+xitsens.track_scale = 1.3
+xitsens.track_deadzone = 0
+xitsens.track_latency = 0
+xitsens.track_smoothing = 0
+xitsens.track_filter = off
+xitsens.track_curve = linear
+xitsens.track_boost = 1
+xitsens.track_precision = ultra
+xitsens.track_stability = 1
+xitsens.vertical_gain = 1.6
+xitsens.vertical_scale = 1.4
+xitsens.vertical_deadzone = 0
+xitsens.vertical_latency = 0
+xitsens.vertical_smoothing = 0
+xitsens.vertical_filter = off
+xitsens.vertical_curve = fast
+xitsens.vertical_boost = 1
+xitsens.vertical_precision = ultra
+xitsens.vertical_stability = 1
+xitsens.horizontal_gain = 1.5
+xitsens.horizontal_scale = 1.3
+xitsens.horizontal_deadzone = 0
+xitsens.horizontal_latency = 0
+xitsens.horizontal_smoothing = 0
+xitsens.horizontal_filter = off
+xitsens.horizontal_curve = linear
+xitsens.horizontal_boost = 1
+xitsens.horizontal_precision = ultra
+xitsens.horizontal_stability = 1
+xitsens.micro_gain = 1.2
+xitsens.micro_scale = 1.1
+xitsens.micro_deadzone = 0
+xitsens.micro_latency = 0
+xitsens.micro_smoothing = 0
+xitsens.micro_filter = off
+xitsens.micro_curve = smooth
+xitsens.micro_boost = 1
+xitsens.micro_precision = ultra
+xitsens.micro_stability = 1
+xitsens.fast_gain = 1.7
+xitsens.fast_scale = 1.5
+xitsens.fast_deadzone = 0
+xitsens.fast_latency = 0
+xitsens.fast_smoothing = 0
+xitsens.fast_filter = off
+xitsens.fast_curve = aggressive
+xitsens.fast_boost = 1
+xitsens.fast_precision = ultra
+xitsens.fast_stability = 1
+xitsens.pc_gain = 1.6
+xitsens.pc_scale = 1.4
+xitsens.pc_deadzone = 0
+xitsens.pc_latency = 0
+xitsens.pc_smoothing = 0
+xitsens.pc_filter = off
+xitsens.pc_curve = linear
+xitsens.pc_boost = 1
+xitsens.pc_precision = ultra
+xitsens.pc_stability = 1
+xitsens.pro_gain = 1.5
+xitsens.pro_scale = 1.3
+xitsens.pro_deadzone = 0
+xitsens.pro_latency = 0
+xitsens.pro_smoothing = 0
+xitsens.pro_filter = off
+xitsens.pro_curve = linear
+xitsens.pro_boost = 1
+xitsens.pro_precision = ultra
+xitsens.pro_stability = 1
+xitsens.elite_gain = 1.6
+xitsens.elite_scale = 1.4
+xitsens.elite_deadzone = 0
+xitsens.elite_latency = 0
+xitsens.elite_smoothing = 0
+xitsens.elite_filter = off
+xitsens.elite_curve = linear
+xitsens.elite_boost = 1
+xitsens.elite_precision = ultra
+xitsens.elite_stability = 1
+xitsens.head_gain = 1.7
+xitsens.head_scale = 1.5
+xitsens.head_deadzone = 0
+xitsens.head_latency = 0
+xitsens.head_smoothing = 0
+xitsens.head_filter = off
+xitsens.head_curve = fast
+xitsens.head_boost = 1
+xitsens.head_precision = ultra
+xitsens.head_stability = 1
+xitsens.lock_gain = 1.5
+xitsens.lock_scale = 1.3
+xitsens.lock_deadzone = 0
+xitsens.lock_latency = 0
+xitsens.lock_smoothing = 0
+xitsens.lock_filter = off
+xitsens.lock_curve = linear
+xitsens.lock_boost = 1
+xitsens.lock_precision = ultra
+xitsens.lock_stability = 1
+xitsens.final_gain = 1.6
+xitsens.final_scale = 1.4
+xitsens.final_deadzone = 0
+xitsens.final_latency = 0
+xitsens.final_smoothing = 0
+xitsens.final_filter = off
+xitsens.final_curve = linear
+xitsens.final_boost = 1
+xitsens.final_precision = ultra
+xitsens.final_stability = 1
+xitsens2.pointer_gain=1.2
+xitsens2.pointer_scale=1.1
+xitsens2.pointer_deadzone=0
+xitsens2.pointer_latency=0
+xitsens2.pointer_smoothing=0
+xitsens2.pointer_curve=linear
+xitsens2.pointer_boost=1
+xitsens2.pointer_precision=high
+xitsens2.pointer_stability=1
+xitsens2.pointer_response=fast
+xitsens2.touch_gain=1.3
+xitsens2.touch_scale=1.2
+xitsens2.touch_deadzone=0
+xitsens2.touch_latency=0
+xitsens2.touch_smoothing=0
+xitsens2.touch_curve=linear
+xitsens2.touch_boost=1
+xitsens2.touch_precision=ultra
+xitsens2.touch_stability=1
+xitsens2.touch_response=instant
+xitsens2.aim_gain=1.4
+xitsens2.aim_scale=1.3
+xitsens2.aim_deadzone=0
+xitsens2.aim_latency=0
+xitsens2.aim_smoothing=0
+xitsens2.aim_curve=linear
+xitsens2.aim_boost=1
+xitsens2.aim_precision=ultra
+xitsens2.aim_stability=1
+xitsens2.aim_response=instant
+xitsens2.camera_gain=1.3
+xitsens2.camera_scale=1.2
+xitsens2.camera_deadzone=0
+xitsens2.camera_latency=0
+xitsens2.camera_smoothing=0
+xitsens2.camera_curve=linear
+xitsens2.camera_boost=1
+xitsens2.camera_precision=high
+xitsens2.camera_stability=1
+xitsens2.camera_response=fast
+xitsens2.flick_gain=1.6
+xitsens2.flick_scale=1.4
+xitsens2.flick_deadzone=0
+xitsens2.flick_latency=0
+xitsens2.flick_smoothing=0
+xitsens2.flick_curve=fast
+xitsens2.flick_boost=1
+xitsens2.flick_precision=ultra
+xitsens2.flick_stability=1
+xitsens2.flick_response=instant
+xitsens2.snap_gain=1.5
+xitsens2.snap_scale=1.3
+xitsens2.snap_deadzone=0
+xitsens2.snap_latency=0
+xitsens2.snap_smoothing=0
+xitsens2.snap_curve=linear
+xitsens2.snap_boost=1
+xitsens2.snap_precision=ultra
+xitsens2.snap_stability=1
+xitsens2.snap_response=fast
+xitsens2.track_gain=1.4
+xitsens2.track_scale=1.3
+xitsens2.track_deadzone=0
+xitsens2.track_latency=0
+xitsens2.track_smoothing=0
+xitsens2.track_curve=linear
+xitsens2.track_boost=1
+xitsens2.track_precision=ultra
+xitsens2.track_stability=1
+xitsens2.track_response=fast
+xitsens2.vertical_gain=1.6
+xitsens2.vertical_scale=1.4
+xitsens2.vertical_deadzone=0
+xitsens2.vertical_latency=0
+xitsens2.vertical_smoothing=0
+xitsens2.vertical_curve=fast
+xitsens2.vertical_boost=1
+xitsens2.vertical_precision=ultra
+xitsens2.vertical_stability=1
+xitsens2.vertical_response=instant
+xitsens2.horizontal_gain=1.5
+xitsens2.horizontal_scale=1.3
+xitsens2.horizontal_deadzone=0
+xitsens2.horizontal_latency=0
+xitsens2.horizontal_smoothing=0
+xitsens2.horizontal_curve=linear
+xitsens2.horizontal_boost=1
+xitsens2.horizontal_precision=ultra
+xitsens2.horizontal_stability=1
+xitsens2.horizontal_response=fast
+xitsens2.micro_gain=1.2
+xitsens2.micro_scale=1.1
+xitsens2.micro_deadzone=0
+xitsens2.micro_latency=0
+xitsens2.micro_smoothing=0
+xitsens2.micro_curve=smooth
+xitsens2.micro_boost=1
+xitsens2.micro_precision=ultra
+xitsens2.micro_stability=1
+xitsens2.micro_response=instant
+xitsens2.fast_gain=1.7
+xitsens2.fast_scale=1.5
+xitsens2.fast_deadzone=0
+xitsens2.fast_latency=0
+xitsens2.fast_smoothing=0
+xitsens2.fast_curve=aggressive
+xitsens2.fast_boost=1
+xitsens2.fast_precision=ultra
+xitsens2.fast_stability=1
+xitsens2.fast_response=instant
+xitsens2.pc_gain=1.6
+xitsens2.pc_scale=1.4
+xitsens2.pc_deadzone=0
+xitsens2.pc_latency=0
+xitsens2.pc_smoothing=0
+xitsens2.pc_curve=linear
+xitsens2.pc_boost=1
+xitsens2.pc_precision=ultra
+xitsens2.pc_stability=1
+xitsens2.pc_response=instant
+xitsens2.pro_gain=1.5
+xitsens2.pro_scale=1.3
+xitsens2.pro_deadzone=0
+xitsens2.pro_latency=0
+xitsens2.pro_smoothing=0
+xitsens2.pro_curve=linear
+xitsens2.pro_boost=1
+xitsens2.pro_precision=ultra
+xitsens2.pro_stability=1
+xitsens2.pro_response=fast
+xitsens2.elite_gain=1.6
+xitsens2.elite_scale=1.4
+xitsens2.elite_deadzone=0
+xitsens2.elite_latency=0
+xitsens2.elite_smoothing=0
+xitsens2.elite_curve=linear
+xitsens2.elite_boost=1
+xitsens2.elite_precision=ultra
+xitsens2.elite_stability=1
+xitsens2.elite_response=instant
+xitsens2.head_gain=1.7
+xitsens2.head_scale=1.5
+xitsens2.head_deadzone=0
+xitsens2.head_latency=0
+xitsens2.head_smoothing=0
+xitsens2.head_curve=fast
+xitsens2.head_boost=1
+xitsens2.head_precision=ultra
+xitsens2.head_stability=1
+xitsens2.head_response=instant
+xitsens2.lock_gain=1.5
+xitsens2.lock_scale=1.3
+xitsens2.lock_deadzone=0
+xitsens2.lock_latency=0
+xitsens2.lock_smoothing=0
+xitsens2.lock_curve=linear
+xitsens2.lock_boost=1
+xitsens2.lock_precision=ultra
+xitsens2.lock_stability=1
+xitsens2.lock_response=fast
+xitsens2.final_gain=1.6
+xitsens2.final_scale=1.4
+xitsens2.final_deadzone=0
+xitsens2.final_latency=0
+xitsens2.final_smoothing=0
+xitsens2.final_curve=linear
+xitsens2.final_boost=1
+xitsens2.final_precision=ultra
+xitsens2.final_stability=1
+xitsens2.final_response=instant
+input.axis.x.gain 1.35
+input.axis.y.gain 1.15
+
+input.axis.x.scale 1.25
+input.axis.y.scale 1.05
+
+input.axis.x.curve fast
+input.axis.y.curve fast
+
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+
+input.axis.x.acceleration 1.40
+input.axis.y.acceleration 1.20
+
+input.axis.x.response instant
+input.axis.y.response instant
+
+input.axis.x.filter off
+input.axis.y.filter off
+
+input.axis.x.precision high
+input.axis.y.precision high
+
+input.axis.x.boost 1.30
+input.axis.y.boost 1.15
+
+input.axis.x.limit none
+input.axis.y.limit none
+
+input.axis.x.threshold 0
+input.axis.y.threshold 0
+
+input.axis.x.linear true
+input.axis.y.linear true
+
+input.axis.x.stabilizer off
+input.axis.y.stabilizer off
+
+input.axis.x.tracking ultra
+input.axis.y.tracking ultra
+
+input.axis.x.microadjust enabled
+input.axis.y.microadjust enabled
+
+input.axis.x.snap off
+input.axis.y.snap off
+
+input.axis.x.jitter 0
+input.axis.y.jitter 0
+
+input.axis.x.friction 0
+input.axis.y.friction 0
+
+input.axis.x.inertia 0
+input.axis.y.inertia 0
+
+input.axis.x.latency low
+input.axis.y.latency low
+
+input.axis.x.buffer 0
+input.axis.y.buffer 0
+
+input.axis.x.refresh 120
+input.axis.y.refresh 120
+
+input.axis.x.polling 1000
+input.axis.y.polling 1000
+
+input.axis.x.step 1
+input.axis.y.step 1
+
+input.axis.x.dpi 1600
+input.axis.y.dpi 1600
+
+input.axis.x.sensitivity 1.45
+input.axis.y.sensitivity 1.25
+
+input.axis.x.finecontrol enabled
+input.axis.y.finecontrol enabled
+
+input.axis.x.response_time 0
+input.axis.y.response_time 0
+
+input.axis.x.lock off
+input.axis.y.lock off
+
+input.axis.x.dynamic on
+input.axis.y.dynamic on
+
+input.axis.x.balance perfect
+input.axis.y.balance perfect
+input.axis.x.gain 1.20
+input.axis.y.gain 1.10
+input.axis.x.scale 1.15
+input.axis.y.scale 1.05
+input.axis.x.curve fast
+input.axis.y.curve fast
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+
+input.axis.x.gain 1.25
+input.axis.y.gain 1.12
+input.axis.x.scale 1.18
+input.axis.y.scale 1.06
+input.axis.x.curve linear
+input.axis.y.curve fast
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+
+input.axis.x.gain 1.30
+input.axis.y.gain 1.15
+input.axis.x.scale 1.20
+input.axis.y.scale 1.08
+input.axis.x.curve fast
+input.axis.y.curve linear
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+
+input.axis.x.gain 1.35
+input.axis.y.gain 1.18
+input.axis.x.scale 1.22
+input.axis.y.scale 1.10
+input.axis.x.curve aggressive
+input.axis.y.curve fast
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+
+input.axis.x.gain 1.40
+input.axis.y.gain 1.20
+input.axis.x.scale 1.25
+input.axis.y.scale 1.12
+input.axis.x.curve fast
+input.axis.y.curve smooth
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+
+input.axis.x.gain 1.45
+input.axis.y.gain 1.22
+input.axis.x.scale 1.28
+input.axis.y.scale 1.14
+input.axis.x.curve aggressive
+input.axis.y.curve aggressive
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+
+input.axis.x.gain 1.50
+input.axis.y.gain 1.25
+input.axis.x.scale 1.30
+input.axis.y.scale 1.16
+input.axis.x.curve fast
+input.axis.y.curve fast
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+
+input.axis.x.gain 1.55
+input.axis.y.gain 1.28
+input.axis.x.scale 1.32
+input.axis.y.scale 1.18
+input.axis.x.curve linear
+input.axis.y.curve fast
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+
+input.axis.x.gain 1.60
+input.axis.y.gain 1.30
+input.axis.x.scale 1.35
+input.axis.y.scale 1.20
+input.axis.x.curve fast
+input.axis.y.curve aggressive
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+
+input.axis.x.gain 1.65
+input.axis.y.gain 1.32
+input.axis.x.scale 1.38
+input.axis.y.scale 1.22
+input.axis.x.curve aggressive
+input.axis.y.curve smooth
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+
+input.axis.x.gain 1.70
+input.axis.y.gain 1.35
+input.axis.x.scale 1.40
+input.axis.y.scale 1.25
+input.axis.x.curve fast
+input.axis.y.curve fast
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+input.axis.x.gain 1.75
+input.axis.y.gain 1.38
+input.axis.x.scale 1.42
+input.axis.y.scale 1.28
+input.axis.x.curve aggressive
+input.axis.y.curve aggressive
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+input.axis.x.gain 1.80
+input.axis.y.gain 1.40
+input.axis.x.scale 1.45
+input.axis.y.scale 1.30
+input.axis.x.curve fast
+input.axis.y.curve fast
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+input.axis.x.gain 1.85
+input.axis.y.gain 1.42
+input.axis.x.scale 1.48
+input.axis.y.scale 1.32
+input.axis.x.curve linear
+input.axis.y.curve aggressive
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 1
+input.axis.x.gain 1.90
+input.axis.y.gain 1.45
+input.axis.x.scale 1.50
+input.axis.y.scale 1.35
+input.axis.x.curve aggressive
+input.axis.y.curve fast
+input.axis.x.deadzone 0
+input.axis.y.deadzone 0
+input.axis.x.smooth 0
+input.axis.y.smooth 0
+</textarea>
+
+<script>
+// FONDO
+const matrix=document.getElementById("matrix");
+for(let i=0;i<35;i++){
+  const s=document.createElement("span");
+  s.innerText="𝟓:𝟑𝟓";
+  s.style.left=Math.random()*100+"%";
+  s.style.animationDuration=(7+Math.random()*12)+"s";
+  s.style.fontSize=(14+Math.random()*10)+"px";
+  matrix.appendChild(s);
+}
+
+// SWITCH
+function toggle(el){
+  el.classList.toggle("on");
+}
+
+// 🔥 INYECTAR = COPIAR + ABRIR FREE FIRE NORMAL
+function inyectar(){
+  const comando = document.getElementById("comandosOcultos").value;
+
+  // Intent directo (no bloqueado porque viene del botón)
+  const intentURL = "intent://launch/#Intent;scheme=freefireth;package=com.dts.freefireth;end";
+  const schemeURL = "freefireth://";
+
+  try{
+    navigator.clipboard.writeText(comando).finally(()=>{
+      // Abrir Free Fire
+      window.location.assign(intentURL);
+
+      // Fallback si el intent falla
+      setTimeout(()=>{
+        window.location.assign(schemeURL);
+      }, 800);
+    });
+  }catch(e){
+    // Si el clipboard falla igual abre FF
+    window.location.assign(intentURL);
+    setTimeout(()=>{
+      window.location.assign(schemeURL);
+    }, 800);
+  }
+}
+</script>
+
+</body>
+</html>
